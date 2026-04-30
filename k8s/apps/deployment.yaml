@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devflow-app
+  namespace: apps
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: devflow-app
+  template:
+    metadata:
+      labels:
+        app: devflow-app
+    spec:
+      containers:
+      - name: devflow-app
+        image: devflow-app:local
+        imagePullPolicy: Never
+        ports:
+        - containerPort: 5000

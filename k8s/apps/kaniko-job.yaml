@@ -1,0 +1,19 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: kaniko-build
+  namespace: apps
+spec:
+  template:
+    spec:
+      containers:
+      - name: kaniko
+        image: gcr.io/kaniko-project/executor:latest
+        args:
+          - "--dockerfile=/workspace/Dockerfile"
+          - "--context=git://github.com/AlexB4rbosaDevsec/devflow-app.git"
+          - "--destination=devflow-app:latest"
+          - "--insecure"
+          - "--skip-tls-verify"
+      restartPolicy: Never
+  backoffLimit: 1
